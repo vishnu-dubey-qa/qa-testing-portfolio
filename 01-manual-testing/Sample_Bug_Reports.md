@@ -1,65 +1,99 @@
-# Sample Bug Reports (Practice Documentation)
+# Bug Reports - SauceDemo (problem_user)
 
-*Note: These are sample defect reports formatted to demonstrate clear QA documentation standards. They use hypothetical/demo scenarios and do not contain confidential company data.*
+All defects below were identified during manual exploratory testing on [SauceDemo](https://www.saucedemo.com/) using the `problem_user` test account.
+
+**Screen Recording Proof:** [Watch Bug Evidence Video](https://screenrec.com/share/QKNehYkJ8A)
 
 ---
 
-## Bug Report 1: Added Bundle Item Not Displayed on UI After Save
+## Bug 1: Incorrect Product Images Displayed Across Inventory Page
 
-- **Bug Title:** [Bundle Module] Newly added product does not appear in the UI list even though it saves in the database
-- **Module:** Product Bundles / Inventory
-- **Environment:** Staging / Web Application
-- **URL:** `https://demo-app.example.com/admin/bundles` *(hypothetical example)*
-- **Browser / Device:** Google Chrome (Latest), Windows 10
+- **Module:** Product Catalog / Inventory
+- **Environment:** Web (Google Chrome, Windows 11)
+- **URL:** `https://www.saucedemo.com/inventory.html`
 - **Severity:** High
 - **Priority:** High
 
-### Preconditions
-1. User is logged in with Admin permissions.
-2. At least one active product exists in the catalog.
-
 ### Steps to Reproduce
-1. Navigate to the **Bundles** module.
-2. Click **Create Bundle** and enter a valid bundle name and price.
-3. Add an active product to the bundle and click **Save**.
-4. Observe the confirmation toast ("Bundle saved successfully").
-5. Check the bundle details list on the UI.
+1. Open `https://www.saucedemo.com/`.
+2. Log in with username `problem_user` and password `secret_sauce`.
+3. Observe the product images on the Products page.
 
 ### Expected Result
-The newly added product should be saved in the database and immediately visible inside the bundle list on the UI.
+Each product should display its own matching product image (Backpack, Bike Light, T-Shirt, Fleece Jacket, etc.).
 
 ### Actual Result
-A success message appears, and the database record is created, but the product does not display on the UI even after reloading the page.
+All 6 products display the same placeholder dog image instead of their actual product photos.
 
-### Evidence / Additional Comments
-- Verified via SQL (`SELECT * FROM bundle_items WHERE bundle_id = <id>`) that the record exists in the database.
-- Indicates a frontend rendering or API response mapping issue rather than a database write failure.
+### Evidence
+- Visible at `00:00` in the attached [screen recording](https://screenrec.com/share/QKNehYkJ8A).
 
 ---
 
-## Bug Report 2: Server Error (501) Displayed on Product Page Refresh
+## Bug 2: Clicking "Sauce Labs Backpack" Opens "Sauce Labs Fleece Jacket"
 
-- **Bug Title:** [Product Page] Browser refresh triggers HTTP 501 server error instead of reloading product details
+- **Module:** Product Details / Navigation
+- **Environment:** Web (Google Chrome, Windows 11)
+- **URL:** `https://www.saucedemo.com/inventory.html`
+- **Severity:** High
+- **Priority:** High
+
+### Steps to Reproduce
+1. Log in as `problem_user`.
+2. On the Products page, click on **Sauce Labs Backpack** ($29.99).
+
+### Expected Result
+The product detail page for **Sauce Labs Backpack** ($29.99) should open.
+
+### Actual Result
+The page opens **Sauce Labs Fleece Jacket** ($49.99) instead, showing the wrong product name, description, and price.
+
+### Evidence
+- Visible at `00:02 - 00:04` in the attached [screen recording](https://screenrec.com/share/QKNehYkJ8A).
+
+---
+
+## Bug 3: Product Link Redirects to Broken "ITEM NOT FOUND" Page With Invalid Price
+
 - **Module:** Product Details
-- **Environment:** Beta / Web Application
-- **URL:** `https://demo-app.example.com/products/101` *(hypothetical example)*
-- **Browser / Device:** Google Chrome (Latest), Windows 10
+- **Environment:** Web (Google Chrome, Windows 11)
+- **URL:** `https://www.saucedemo.com/inventory.html`
 - **Severity:** High
-- **Priority:** High
-
-### Preconditions
-1. User is logged in and viewing any product details page.
+- **Priority:** Medium
 
 ### Steps to Reproduce
-1. Open the Products list and click on any product to open its detail page.
-2. Press `F5` or click the browser Refresh button.
+1. Log in as `problem_user`.
+2. Click on the product item from the inventory list to open its detail page.
 
 ### Expected Result
-The product details page should reload normally and display the same product information.
+A valid product detail page with the correct title, description, and numeric price should load.
 
 ### Actual Result
-The page fails to load and displays a `501` server error screen with a "Go to Home Page" prompt.
+An **ITEM NOT FOUND** page loads with a placeholder phone error message, an invalid price (`$√-1`), and an active **Add to cart** button.
 
-### Evidence / Additional Comments
-- Reproducible consistently on page reload.
-- Checked Browser DevTools Network tab to confirm the `501` HTTP status code.
+### Evidence
+- Visible at `00:32` in the attached [screen recording](https://screenrec.com/share/QKNehYkJ8A).
+
+---
+
+## Bug 4: Checkout Flow Allowed Even When Cart Is Empty
+
+- **Module:** Shopping Cart / Checkout
+- **Environment:** Web (Google Chrome, Windows 11)
+- **URL:** `https://www.saucedemo.com/cart.html`
+- **Severity:** Medium
+- **Priority:** High
+
+### Steps to Reproduce
+1. Log in as `problem_user` and add **Sauce Labs Backpack** to the cart.
+2. Open the Cart page and click **Remove** to empty the cart.
+3. Click the **Checkout** button while the cart has 0 items.
+
+### Expected Result
+The **Checkout** button should be disabled, or the system should show a validation message stating that the cart is empty.
+
+### Actual Result
+The system allows navigation to the **Checkout: Your Information** page even with an empty cart.
+
+### Evidence
+- Visible at `00:48 - 00:52` in the attached [screen recording](https://screenrec.com/share/QKNehYkJ8A).
