@@ -1,0 +1,131 @@
+{
+  "info": {
+    "name": "Vishnu Dubey - REST API Manual Testing Practice",
+    "description": "Manual API testing practice collection using public JSONPlaceholder endpoints (GET, POST, PUT, DELETE, and negative 404 check).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET - Fetch Single Post (Positive - Expect 200 OK)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts/1",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts",
+            "1"
+          ]
+        },
+        "description": "Verify that fetching an existing post returns HTTP 200 OK and valid JSON with userId, id, title, and body."
+      }
+    },
+    {
+      "name": "GET - Fetch Non-Existent Post (Negative - Expect 404 Not Found)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts/99999",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts",
+            "99999"
+          ]
+        },
+        "description": "Negative test case: Verify that requesting an invalid post ID returns HTTP 404 Not Found."
+      }
+    },
+    {
+      "name": "POST - Create New Post (Positive - Expect 201 Created)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"QA Manual API Test\",\n  \"body\": \"Testing POST request payload and response validation\",\n  \"userId\": 1\n}"
+        },
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts"
+          ]
+        },
+        "description": "Verify that creating a post returns HTTP 201 Created and echoes the submitted fields with a new ID."
+      }
+    },
+    {
+      "name": "PUT - Update Existing Post (Positive - Expect 200 OK)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 1,\n  \"title\": \"Updated QA Post Title\",\n  \"body\": \"Updated body content for PUT verification\",\n  \"userId\": 1\n}"
+        },
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts/1",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts",
+            "1"
+          ]
+        },
+        "description": "Verify that updating an existing post returns HTTP 200 OK with updated values."
+      }
+    },
+    {
+      "name": "DELETE - Remove Post (Positive - Expect 200 OK)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts/1",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts",
+            "1"
+          ]
+        },
+        "description": "Verify that deleting an existing post returns HTTP 200 OK."
+      }
+    }
+  ]
+}
